@@ -1,47 +1,11 @@
---[[⊹˚₊‧───────────────‧₊˚⊹·͙⁺˚*•̩̩͙✩•̩̩͙*˚⁺‧͙⁺˚*•̩̩͙✩•̩̩͙*˚⁺‧͙⁺˚*•̩̩͙✩•̩̩͙*˚⁺‧͙⊹˚₊‧───────────────‧₊˚⊹
-
-  ______                                   ______  __              __                  __     
- /      \                                 /      \|  \            |  \                |  \    
-|  ▓▓▓▓▓▓\ ______   ______  _______      |  ▓▓▓▓▓▓\\▓▓______ ____ | ▓▓____   ______  _| ▓▓_   
-| ▓▓  | ▓▓/      \ /      \|       \     | ▓▓__| ▓▓  \      \    \| ▓▓    \ /      \|   ▓▓ \  
-| ▓▓  | ▓▓  ▓▓▓▓▓▓\  ▓▓▓▓▓▓\ ▓▓▓▓▓▓▓\    | ▓▓    ▓▓ ▓▓ ▓▓▓▓▓▓\▓▓▓▓\ ▓▓▓▓▓▓▓\  ▓▓▓▓▓▓\\▓▓▓▓▓▓  
-| ▓▓  | ▓▓ ▓▓  | ▓▓ ▓▓    ▓▓ ▓▓  | ▓▓    | ▓▓▓▓▓▓▓▓ ▓▓ ▓▓ | ▓▓ | ▓▓ ▓▓  | ▓▓ ▓▓  | ▓▓ | ▓▓ __ 
-| ▓▓__/ ▓▓ ▓▓__/ ▓▓ ▓▓▓▓▓▓▓▓ ▓▓  | ▓▓    | ▓▓  | ▓▓ ▓▓ ▓▓ | ▓▓ | ▓▓ ▓▓__/ ▓▓ ▓▓__/ ▓▓ | ▓▓|  \
- \▓▓    ▓▓ ▓▓    ▓▓\▓▓     \ ▓▓  | ▓▓    | ▓▓  | ▓▓ ▓▓ ▓▓ | ▓▓ | ▓▓ ▓▓    ▓▓\▓▓    ▓▓  \▓▓  ▓▓
-  \▓▓▓▓▓▓| ▓▓▓▓▓▓▓  \▓▓▓▓▓▓▓\▓▓   \▓▓     \▓▓   \▓▓\▓▓\▓▓  \▓▓  \▓▓\▓▓▓▓▓▓▓  \▓▓▓▓▓▓    \▓▓▓▓ 
-         | ▓▓                                                                                 
-         | ▓▓                                                                                 
-          \▓▓                                                                                 
-
-༺☆༻____________☾✧ ✩ ✧☽____________༺☆༻༺☆༻____________☾✧ ✩ ✧☽____________༺☆༻
-
-    ✨Universal Aim Assist Framework✨
-    Release 1.9.5
-
-    twix.cyou/pix
-    twix.cyou/OpenAimbotV3rm
-
-    Author: ttwiz_z (ttwizz) <i@twix.cyou>
-    License: MIT
-    GitHub: https://github.com/ttwizz/Open-Aimbot
-
-    Issues: https://github.com/ttwizz/Open-Aimbot/issues
-    Pull requests: https://github.com/ttwizz/Open-Aimbot/pulls
-    Discussions: https://github.com/ttwizz/Open-Aimbot/discussions
-
-    Wiki: https://moderka.org/Open-Aimbot
-
-    Trustpilot: https://www.trustpilot.com/review/moderka.org
-
-•───────•°•❀•°•───────•୧‿̩͙ ˖︵ꕀ ⠀𓏶 ̣̣̥⠀ ꕀ︵˖ ̩͙‿୨•───────•°•❀•°•───────•]]
-
-
 --! Debugger
 
 local DEBUG = false
 
+local Environment = getfenv()
+
 if DEBUG then
-    getfenv().getfenv = function()
+    Environment.getfenv = function()
         return setmetatable({}, {
             __index = function()
                 return function()
@@ -81,8 +45,8 @@ local InterfaceManager = {}
 
 function InterfaceManager:ImportSettings()
     pcall(function()
-        if not DEBUG and getfenv().isfile and getfenv().readfile and getfenv().isfile("UISettings.ttwizz") and getfenv().readfile("UISettings.ttwizz") then
-            for Key, Value in next, HttpService:JSONDecode(getfenv().readfile("UISettings.ttwizz")) do
+        if not DEBUG and Environment.isfile and Environment.readfile and Environment.isfile("UISettings.ttwizz") and Environment.readfile("UISettings.ttwizz") then
+            for Key, Value in next, HttpService:JSONDecode(Environment.readfile("UISettings.ttwizz")) do
                 UISettings[Key] = Value
             end
         end
@@ -91,8 +55,8 @@ end
 
 function InterfaceManager:ExportSettings()
     pcall(function()
-        if not DEBUG and getfenv().isfile and getfenv().readfile and getfenv().writefile then
-            getfenv().writefile("UISettings.ttwizz", HttpService:JSONEncode(UISettings))
+        if not DEBUG and Environment.isfile and Environment.readfile and Environment.writefile then
+            Environment.writefile("UISettings.ttwizz", HttpService:JSONEncode(UISettings))
         end
     end)
 end
@@ -121,8 +85,8 @@ end
 local ImportedConfiguration = {}
 
 pcall(function()
-    if not DEBUG and getfenv().isfile and getfenv().readfile and getfenv().isfile(string.format("%s.ttwizz", game.GameId)) and getfenv().readfile(string.format("%s.ttwizz", game.GameId)) and UISettings.AutoImport then
-        ImportedConfiguration = HttpService:JSONDecode(getfenv().readfile(string.format("%s.ttwizz", game.GameId)))
+    if not DEBUG and Environment.isfile and Environment.readfile and Environment.isfile(string.format("%s.ttwizz", game.GameId)) and Environment.readfile(string.format("%s.ttwizz", game.GameId)) and UISettings.AutoImport then
+        ImportedConfiguration = HttpService:JSONDecode(Environment.readfile(string.format("%s.ttwizz", game.GameId)))
         for Key, Value in next, ImportedConfiguration do
             if Key == "FoVColour" or Key == "NameESPOutlineColour" or Key == "ESPColour" then
                 ImportedConfiguration[Key] = ColorsHandler:UnpackColour(Value)
@@ -206,7 +170,6 @@ Configuration.TargetPlayersCheck = ImportedConfiguration["TargetPlayersCheck"] o
 Configuration.TargetPlayersDropdownValues = ImportedConfiguration["TargetPlayersDropdownValues"] or {}
 Configuration.TargetPlayers = ImportedConfiguration["TargetPlayers"] or {}
 
-Configuration.PremiumCheck = ImportedConfiguration["PremiumCheck"] or false
 
 --? Visuals
 
@@ -243,9 +206,6 @@ local Player = Players.LocalPlayer
 local Mouse = Player:GetMouse()
 local IsComputer = UserInputService.KeyboardEnabled and UserInputService.MouseEnabled
 
-local MonthlyLabels = { "🎅%s❄️", "☃️%s🏂", "🌷%s☘️", "🌺%s🎀", "🐝%s🌼", "🌈%s😎", "🌞%s🏖️", "☀️%s💐", "🌦%s🍁", "🎃%s💀", "🍂%s☕", "🎄%s🎁" }
-local PremiumLabels = { "💫PREMIUM💫", "✨PREMIUM✨", "🌟PREMIUM🌟", "⭐PREMIUM⭐", "🤩PREMIUM🤩" }
-
 
 --! Names Handler
 
@@ -263,10 +223,8 @@ end
 
 --! Fields
 
-local Status = ""
 
 local Fluent = nil
-local ShowWarning = false
 
 local RobloxActive = true
 local Clock = os.clock()
@@ -289,16 +247,7 @@ do
             return game:HttpGet("https://twix.cyou/Fluent.txt", true)
         end)
         if Success and typeof(Result) == "string" and string.find(Result, "dawid") then
-            Fluent = getfenv().loadstring(Result)()
-            if Fluent.Premium then
-                return getfenv().loadstring(game:HttpGet("https://twix.cyou/Aimbot.txt", true))()
-            end
-            local Success, Result = pcall(function()
-                return game:HttpGet("https://twix.cyou/AimbotStatus.json", true)
-            end)
-            if Success and typeof(Result) == "string" and pcall(HttpService.JSONDecode, HttpService, Result) and typeof(HttpService:JSONDecode(Result).message) == "string" then
-                Status = HttpService:JSONDecode(Result).message
-            end
+            Fluent = Environment.loadstring(Result)()
         else
             return
         end
@@ -308,7 +257,7 @@ end
 local SensitivityChanged; SensitivityChanged = UserInputService:GetPropertyChangedSignal("MouseDeltaSensitivity"):Connect(function()
     if not Fluent then
         SensitivityChanged:Disconnect()
-    elseif not Aiming or not DEBUG and (getfenv().mousemoverel and IsComputer and Configuration.AimMode == "Mouse" or getfenv().hookmetamethod and getfenv().newcclosure and getfenv().checkcaller and getfenv().getnamecallmethod and Configuration.AimMode == "Silent") then
+    elseif not Aiming or not DEBUG and (Environment.mousemoverel and IsComputer and Configuration.AimMode == "Mouse" or Environment.hookmetamethod and Environment.newcclosure and Environment.checkcaller and Environment.getnamecallmethod and Configuration.AimMode == "Silent") then
         MouseSensitivity = UserInputService.MouseDeltaSensitivity
     end
 end)
@@ -318,8 +267,7 @@ end)
 
 do
     local Window = Fluent:CreateWindow({
-        Title = string.format("%s <b><i>%s</i></b>", string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot"), #Status > 0 and Status or "🔥FREE🔥"),
-        SubTitle = "By @ttwiz_z",
+        Title = "Open Aimbot",
         TabWidth = UISettings.TabWidth,
         Size = UDim2.fromOffset(table.unpack(UISettings.Size)),
         Theme = UISettings.Theme,
@@ -331,10 +279,6 @@ do
 
     Window:SelectTab(1)
 
-    Tabs.Aimbot:AddParagraph({
-        Title = string.format("%s 🔥FREE🔥", string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot")),
-        Content = "✨Universal Aim Assist Framework✨\nhttps://github.com/ttwizz/Open-Aimbot"
-    })
 
     local AimbotSection = Tabs.Aimbot:AddSection("Aimbot")
 
@@ -372,13 +316,11 @@ do
             Configuration.AimMode = Value
         end
     })
-    if getfenv().mousemoverel and IsComputer then
+    if Environment.mousemoverel and IsComputer then
         table.insert(AimModeDropdown.Values, "Mouse")
         AimModeDropdown:BuildDropdownList()
-    else
-        ShowWarning = true
     end
-    if getfenv().hookmetamethod and getfenv().newcclosure and getfenv().checkcaller and getfenv().getnamecallmethod then
+    if Environment.hookmetamethod and Environment.newcclosure and Environment.checkcaller and Environment.getnamecallmethod then
         table.insert(AimModeDropdown.Values, "Silent")
         AimModeDropdown:BuildDropdownList()
 
@@ -409,8 +351,6 @@ do
                 Configuration.SilentAimChance = Value
             end
         })
-    else
-        ShowWarning = true
     end
 
     local OffAimbotAfterKillToggle = AimbotSection:AddToggle("OffAimbotAfterKill", { Title = "Off After Kill", Description = "Disables the Aiming Mode after killing a Target", Default = Configuration.OffAimbotAfterKill })
@@ -471,7 +411,7 @@ do
             Configuration.AimPartDropdownValues = {}
             AimPartDropdown:SetValues(Configuration.AimPartDropdownValues)
             Window:Dialog({
-                Title = string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot"),
+                Title = "Open Aimbot",
                 Content = Items == 0 and "Nothing has been cleared!" or Items == 1 and "1 Item has been cleared!" or string.format("%s Items have been cleared!", Items),
                 Buttons = {
                     {
@@ -578,10 +518,6 @@ do
 
     Tabs.Bots = Window:AddTab({ Title = "Bots", Icon = "bot" })
 
-    Tabs.Bots:AddParagraph({
-        Title = string.format("%s 🔥FREE🔥", string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot")),
-        Content = "✨Universal Aim Assist Framework✨\nhttps://github.com/ttwizz/Open-Aimbot"
-    })
 
     local SpinBotSection = Tabs.Bots:AddSection("SpinBot")
 
@@ -680,7 +616,7 @@ do
             Configuration.SpinPartDropdownValues = {}
             SpinPartDropdown:SetValues(Configuration.SpinPartDropdownValues)
             Window:Dialog({
-                Title = string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot"),
+                Title = "Open Aimbot",
                 Content = Items == 0 and "Nothing has been cleared!" or Items == 1 and "1 Item has been cleared!" or string.format("%s Items have been cleared!", Items),
                 Buttons = {
                     {
@@ -691,7 +627,7 @@ do
         end
     })
 
-    if getfenv().mouse1click and IsComputer then
+    if Environment.mouse1click and IsComputer then
         local TriggerBotSection = Tabs.Bots:AddSection("TriggerBot")
 
         local TriggerBotToggle = TriggerBotSection:AddToggle("TriggerBot", { Title = "TriggerBot", Description = "Toggles the TriggerBot", Default = Configuration.TriggerBot })
@@ -730,16 +666,10 @@ do
                 Configuration.TriggerBotChance = Value
             end
         })
-    else
-        ShowWarning = true
     end
 
     Tabs.Checks = Window:AddTab({ Title = "Checks", Icon = "list-checks" })
 
-    Tabs.Checks:AddParagraph({
-        Title = string.format("%s 🔥FREE🔥", string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot")),
-        Content = "✨Universal Aim Assist Framework✨\nhttps://github.com/ttwizz/Open-Aimbot"
-    })
 
     local SimpleChecksSection = Tabs.Checks:AddSection("Simple Checks")
 
@@ -937,7 +867,7 @@ do
             local Items = #Configuration.IgnoredPlayers
             IgnoredPlayersDropdown:SetValue({})
             Window:Dialog({
-                Title = string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot"),
+                Title = "Open Aimbot",
                 Content = Items == 0 and "Nothing has been deselected!" or Items == 1 and "1 Item has been deselected!" or string.format("%s Items have been deselected!", Items),
                 Buttons = {
                     {
@@ -964,7 +894,7 @@ do
             Configuration.IgnoredPlayersDropdownValues = Cache
             IgnoredPlayersDropdown:SetValues(Configuration.IgnoredPlayersDropdownValues)
             Window:Dialog({
-                Title = string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot"),
+                Title = "Open Aimbot",
                 Content = Items == 0 and "Nothing has been cleared!" or Items == 1 and "1 Item has been cleared!" or string.format("%s Items have been cleared!", Items),
                 Buttons = {
                     {
@@ -1040,7 +970,7 @@ do
             local Items = #Configuration.TargetPlayers
             TargetPlayersDropdown:SetValue({})
             Window:Dialog({
-                Title = string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot"),
+                Title = "Open Aimbot",
                 Content = Items == 0 and "Nothing has been deselected!" or Items == 1 and "1 Item has been deselected!" or string.format("%s Items have been deselected!", Items),
                 Buttons = {
                     {
@@ -1067,7 +997,7 @@ do
             Configuration.TargetPlayersDropdownValues = Cache
             TargetPlayersDropdown:SetValues(Configuration.TargetPlayersDropdownValues)
             Window:Dialog({
-                Title = string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot"),
+                Title = "Open Aimbot",
                 Content = Items == 0 and "Nothing has been cleared!" or Items == 1 and "1 Item has been cleared!" or string.format("%s Items have been cleared!", Items),
                 Buttons = {
                     {
@@ -1078,25 +1008,10 @@ do
         end
     })
 
-    local PremiumChecksSection = Tabs.Checks:AddSection("Premium Checks")
 
-    local PremiumCheckToggle = PremiumChecksSection:AddToggle("PremiumCheck", { Title = "Premium Check", Description = "Toggles the Premium Check", Default = Configuration.PremiumCheck })
-    PremiumCheckToggle:OnChanged(function(Value)
-        Configuration.PremiumCheck = Value
-    end)
-
-    PremiumChecksSection:AddParagraph({
-        Title = string.format("%s 💫PREMIUM💫", string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot")),
-        Content = "✨Upgrade to unlock all Options✨\nContact @ttwiz_z via Discord to buy"
-    })
-
-    if DEBUG or getfenv().Drawing and getfenv().Drawing.new then
+    if DEBUG or Environment.Drawing and Environment.Drawing.new then
         Tabs.Visuals = Window:AddTab({ Title = "Visuals", Icon = "box" })
 
-        Tabs.Visuals:AddParagraph({
-            Title = string.format("%s 🔥FREE🔥", string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot")),
-            Content = "✨Universal Aim Assist Framework✨\nhttps://github.com/ttwizz/Open-Aimbot"
-        })
 
         local FoVSection = Tabs.Visuals:AddSection("FoV")
 
@@ -1329,16 +1244,10 @@ do
                 Configuration.RainbowDelay = Value
             end
         })
-    else
-        ShowWarning = true
     end
 
     Tabs.Settings = Window:AddTab({ Title = "Settings", Icon = "settings" })
 
-    Tabs.Settings:AddParagraph({
-        Title = string.format("%s 🔥FREE🔥", string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot")),
-        Content = "✨Universal Aim Assist Framework✨\nhttps://github.com/ttwizz/Open-Aimbot"
-    })
 
     local UISection = Tabs.Settings:AddSection("UI")
 
@@ -1441,7 +1350,7 @@ do
             UISettings.RenderingMode = Value
             InterfaceManager:ExportSettings()
             Window:Dialog({
-                Title = string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot"),
+                Title = "Open Aimbot",
                 Content = "Changes will take effect after the Restart!",
                 Buttons = {
                     {
@@ -1452,7 +1361,7 @@ do
         end
     })
 
-    if getfenv().isfile and getfenv().readfile and getfenv().writefile and getfenv().delfile then
+    if Environment.isfile and Environment.readfile and Environment.writefile and Environment.delfile then
         local ConfigurationManager = Tabs.Settings:AddSection("Configuration Manager")
 
         local AutoImportToggle = ConfigurationManager:AddToggle("AutoImport", { Title = "Auto Import", Description = "Toggles the Auto Import", Default = UISettings.AutoImport })
@@ -1471,8 +1380,8 @@ do
             Description = "Loads the Game Configuration File",
             Callback = function()
                 xpcall(function()
-                    if getfenv().isfile(string.format("%s.ttwizz", game.GameId)) and getfenv().readfile(string.format("%s.ttwizz", game.GameId)) then
-                        local ImportedConfiguration = HttpService:JSONDecode(getfenv().readfile(string.format("%s.ttwizz", game.GameId)))
+                    if Environment.isfile(string.format("%s.ttwizz", game.GameId)) and Environment.readfile(string.format("%s.ttwizz", game.GameId)) then
+                        local ImportedConfiguration = HttpService:JSONDecode(Environment.readfile(string.format("%s.ttwizz", game.GameId)))
                         for Key, Value in next, ImportedConfiguration do
                             if Key == "AimKey" or Key == "SpinKey" or Key == "TriggerKey" or Key == "FoVKey" or Key == "ESPKey" then
                                 Fluent.Options[Key]:SetValue(Value)
@@ -1566,7 +1475,7 @@ do
                         end
                     end
                     ExportedConfiguration = HttpService:JSONEncode(ExportedConfiguration)
-                    getfenv().writefile(string.format("%s.ttwizz", game.GameId), ExportedConfiguration)
+                    Environment.writefile(string.format("%s.ttwizz", game.GameId), ExportedConfiguration)
                     Window:Dialog({
                         Title = "Configuration Manager",
                         Content = string.format("Configuration File %s.ttwizz has been successfully overwritten!", game.GameId),
@@ -1594,8 +1503,8 @@ do
             Title = "Delete Configuration File",
             Description = "Removes the Game Configuration File",
             Callback = function()
-                if getfenv().isfile(string.format("%s.ttwizz", game.GameId)) then
-                    getfenv().delfile(string.format("%s.ttwizz", game.GameId))
+                if Environment.isfile(string.format("%s.ttwizz", game.GameId)) then
+                    Environment.delfile(string.format("%s.ttwizz", game.GameId))
                     Window:Dialog({
                         Title = "Configuration Manager",
                         Content = string.format("Configuration File %s.ttwizz has been successfully removed!", game.GameId),
@@ -1618,90 +1527,18 @@ do
                 end
             end
         })
-    else
-        ShowWarning = true
     end
 
-    local DiscordWikiSection = Tabs.Settings:AddSection("Discord & Wiki")
-
-    if getfenv().setclipboard then
-        DiscordWikiSection:AddButton({
-            Title = "Copy Invite Link",
-            Description = "Paste it into the Browser Tab",
-            Callback = function()
-                getfenv().setclipboard("https://twix.cyou/pix")
-                Window:Dialog({
-                    Title = string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot"),
-                    Content = "Invite Link has been copied to the Clipboard!",
-                    Buttons = {
-                        {
-                            Title = "Confirm"
-                        }
-                    }
-                })
-            end
-        })
-
-        DiscordWikiSection:AddButton({
-            Title = "Copy Wiki Link",
-            Description = "Paste it into the Browser Tab",
-            Callback = function()
-                getfenv().setclipboard("https://moderka.org/Open-Aimbot")
-                Window:Dialog({
-                    Title = string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot"),
-                    Content = "Wiki Link has been copied to the Clipboard!",
-                    Buttons = {
-                        {
-                            Title = "Confirm"
-                        }
-                    }
-                })
-            end
-        })
-    else
-        DiscordWikiSection:AddParagraph({
-            Title = "https://twix.cyou/pix",
-            Content = "Paste it into the Browser Tab"
-        })
-
-        DiscordWikiSection:AddParagraph({
-            Title = "https://moderka.org/Open-Aimbot",
-            Content = "Paste it into the Browser Tab"
-        })
-    end
-
-    if UISettings.ShowWarnings then
-        if DEBUG then
-            Window:Dialog({
-                Title = "Warning",
-                Content = "Running in Debugging Mode. Some Features may not work properly.",
-                Buttons = {
-                    {
-                        Title = "Confirm"
-                    }
+    if UISettings.ShowWarnings and DEBUG then
+        Window:Dialog({
+            Title = "Warning",
+            Content = "Running in Debugging Mode. Some Features may not work properly.",
+            Buttons = {
+                {
+                    Title = "Confirm"
                 }
-            })
-        elseif ShowWarning then
-            Window:Dialog({
-                Title = "Warning",
-                Content = string.format("Your Software does not support all the Features of %s 🔥FREE🔥!", string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot")),
-                Buttons = {
-                    {
-                        Title = "Confirm"
-                    }
-                }
-            })
-        else
-            Window:Dialog({
-                Title = string.format("%s 💫PREMIUM💫", string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot")),
-                Content = "✨Upgrade to unlock all Options✨ – Contact @ttwiz_z via Discord to buy",
-                Buttons = {
-                    {
-                        Title = "Confirm"
-                    }
-                }
-            })
-        end
+            }
+        })
     end
 end
 
@@ -1711,15 +1548,12 @@ end
 local function Notify(Message)
     if Fluent and typeof(Message) == "string" then
         Fluent:Notify({
-            Title = string.format("%s 🔥FREE🔥", string.format(MonthlyLabels[os.date("*t").month], "Open Aimbot")),
+            Title = "Open Aimbot",
             Content = Message,
-            SubContent = "By @ttwiz_z",
             Duration = 1.5
         })
     end
 end
-
-Notify("✨Upgrade to unlock all Options✨")
 
 
 --! Fields Handler
@@ -1768,7 +1602,7 @@ do
                         Spinning = true
                         Notify("[Spinning Mode]: ON")
                     end
-                elseif not DEBUG and getfenv().mouse1click and Configuration.TriggerBot and (Input.KeyCode == Configuration.TriggerKey or Input.UserInputType == Configuration.TriggerKey) then
+                elseif not DEBUG and Environment.mouse1click and Configuration.TriggerBot and (Input.KeyCode == Configuration.TriggerKey or Input.UserInputType == Configuration.TriggerKey) then
                     if Triggering then
                         Triggering = false
                         Notify("[Triggering Mode]: OFF")
@@ -1776,7 +1610,7 @@ do
                         Triggering = true
                         Notify("[Triggering Mode]: ON")
                     end
-                elseif not DEBUG and getfenv().Drawing and getfenv().Drawing.new and Configuration.FoV and (Input.KeyCode == Configuration.FoVKey or Input.UserInputType == Configuration.FoVKey) then
+                elseif not DEBUG and Environment.Drawing and Environment.Drawing.new and Configuration.FoV and (Input.KeyCode == Configuration.FoVKey or Input.UserInputType == Configuration.FoVKey) then
                     if ShowingFoV then
                         ShowingFoV = false
                         Notify("[FoV Show]: OFF")
@@ -1784,7 +1618,7 @@ do
                         ShowingFoV = true
                         Notify("[FoV Show]: ON")
                     end
-                elseif not DEBUG and getfenv().Drawing and getfenv().Drawing.new and (Configuration.ESPBox or Configuration.NameESP or Configuration.HealthESP or Configuration.MagnitudeESP or Configuration.TracerESP) and (Input.KeyCode == Configuration.ESPKey or Input.UserInputType == Configuration.ESPKey) then
+                elseif not DEBUG and Environment.Drawing and Environment.Drawing.new and (Configuration.ESPBox or Configuration.NameESP or Configuration.HealthESP or Configuration.MagnitudeESP or Configuration.TracerESP) and (Input.KeyCode == Configuration.ESPKey or Input.UserInputType == Configuration.ESPKey) then
                     if ShowingESP then
                         ShowingESP = false
                         Notify("[ESP Show]: OFF")
@@ -1910,7 +1744,7 @@ local function IsReady(Target)
             return false
         elseif Configuration.TransparencyCheck and Head and Head:IsA("BasePart") and Head.Transparency >= Configuration.IgnoredTransparency then
             return false
-        elseif Configuration.WhitelistedGroupCheck and _Player:IsInGroup(Configuration.WhitelistedGroup) or Configuration.BlacklistedGroupCheck and not _Player:IsInGroup(Configuration.BlacklistedGroup) or Configuration.PremiumCheck and _Player:IsInGroup(tonumber(Fluent.Address, 8)) then
+        elseif Configuration.WhitelistedGroupCheck and _Player:IsInGroup(Configuration.WhitelistedGroup) or Configuration.BlacklistedGroupCheck and not _Player:IsInGroup(Configuration.BlacklistedGroup) then
             return false
         elseif Configuration.IgnoredPlayersCheck and table.find(Configuration.IgnoredPlayers, _Player.Name) or Configuration.TargetPlayersCheck and not table.find(Configuration.TargetPlayers, _Player.Name) then
             return false
@@ -1961,9 +1795,9 @@ end
 --! Silent Aim Handler
 
 do
-    if not DEBUG and getfenv().hookmetamethod and getfenv().newcclosure and getfenv().checkcaller and getfenv().getnamecallmethod then
-        local OldIndex; OldIndex = getfenv().hookmetamethod(game, "__index", getfenv().newcclosure(function(self, Index)
-            if Fluent and not getfenv().checkcaller() and Configuration.AimMode == "Silent" and table.find(Configuration.SilentAimMethods, "Mouse.Hit / Mouse.Target") and Aiming and IsReady(Target) and select(3, IsReady(Target))[2] and MathHandler:CalculateChance(Configuration.SilentAimChance) and self == Mouse then
+    if not DEBUG and Environment.hookmetamethod and Environment.newcclosure and Environment.checkcaller and Environment.getnamecallmethod then
+        local OldIndex; OldIndex = Environment.hookmetamethod(game, "__index", Environment.newcclosure(function(self, Index)
+            if Fluent and not Environment.checkcaller() and Configuration.AimMode == "Silent" and table.find(Configuration.SilentAimMethods, "Mouse.Hit / Mouse.Target") and Aiming and IsReady(Target) and select(3, IsReady(Target))[2] and MathHandler:CalculateChance(Configuration.SilentAimChance) and self == Mouse then
                 if Index == "Hit" or Index == "hit" then
                     return select(6, IsReady(Target))
                 elseif Index == "Target" or Index == "target" then
@@ -1979,11 +1813,11 @@ do
             return OldIndex(self, Index)
         end))
 
-        local OldNameCall; OldNameCall = getfenv().hookmetamethod(game, "__namecall", getfenv().newcclosure(function(...)
-            local Method = getfenv().getnamecallmethod()
+        local OldNameCall; OldNameCall = Environment.hookmetamethod(game, "__namecall", Environment.newcclosure(function(...)
+            local Method = Environment.getnamecallmethod()
             local Arguments = { ... }
             local self = Arguments[1]
-            if Fluent and not getfenv().checkcaller() and Configuration.AimMode == "Silent" and Aiming and IsReady(Target) and select(3, IsReady(Target))[2] and MathHandler:CalculateChance(Configuration.SilentAimChance) then
+            if Fluent and not Environment.checkcaller() and Configuration.AimMode == "Silent" and Aiming and IsReady(Target) and select(3, IsReady(Target))[2] and MathHandler:CalculateChance(Configuration.SilentAimChance) then
                 if table.find(Configuration.SilentAimMethods, "GetMouseLocation") and self == UserInputService and (Method == "GetMouseLocation" or Method == "getMouseLocation") then
                     return Vector2.new(select(3, IsReady(Target))[1].X, select(3, IsReady(Target))[1].Y)
                 elseif table.find(Configuration.SilentAimMethods, "Raycast") and self == workspace and (Method == "Raycast" or Method == "raycast") and ValidateArguments(Arguments, ValidArguments.Raycast) then
@@ -2012,8 +1846,8 @@ local function HandleBots()
     if Spinning and Configuration.SpinPart and Player.Character and Player.Character:FindFirstChildWhichIsA("Humanoid") and Player.Character:FindFirstChild(Configuration.SpinPart) and Player.Character:FindFirstChild(Configuration.SpinPart):IsA("BasePart") then
         Player.Character:FindFirstChild(Configuration.SpinPart).CFrame = Player.Character:FindFirstChild(Configuration.SpinPart).CFrame * CFrame.fromEulerAnglesXYZ(0, math.rad(Configuration.SpinBotVelocity), 0)
     end
-    if not DEBUG and getfenv().mouse1click and IsComputer and Triggering and (Configuration.SmartTriggerBot and Aiming or not Configuration.SmartTriggerBot) and Mouse.Target and IsReady(Mouse.Target:FindFirstAncestorWhichIsA("Model")) and MathHandler:CalculateChance(Configuration.TriggerBotChance) then
-        getfenv().mouse1click()
+    if not DEBUG and Environment.mouse1click and IsComputer and Triggering and (Configuration.SmartTriggerBot and Aiming or not Configuration.SmartTriggerBot) and Mouse.Target and IsReady(Mouse.Target:FindFirstAncestorWhichIsA("Model")) and MathHandler:CalculateChance(Configuration.TriggerBotChance) then
+        Environment.mouse1click()
     end
 end
 
@@ -2038,9 +1872,9 @@ end
 local VisualsHandler = {}
 
 function VisualsHandler:Visualize(Object)
-    if not DEBUG and Fluent and getfenv().Drawing and getfenv().Drawing.new and typeof(Object) == "string" then
+    if not DEBUG and Fluent and Environment.Drawing and Environment.Drawing.new and typeof(Object) == "string" then
         if string.lower(Object) == "fov" then
-            local FoV = getfenv().Drawing.new("Circle")
+            local FoV = Environment.Drawing.new("Circle")
             FoV.Visible = false
             FoV.ZIndex = 4
             FoV.NumSides = 1000
@@ -2051,7 +1885,7 @@ function VisualsHandler:Visualize(Object)
             FoV.Color = Configuration.FoVColour
             return FoV
         elseif string.lower(Object) == "espbox" then
-            local ESPBox = getfenv().Drawing.new("Square")
+            local ESPBox = Environment.Drawing.new("Square")
             ESPBox.Visible = false
             ESPBox.ZIndex = 2
             ESPBox.Thickness = Configuration.ESPThickness
@@ -2060,19 +1894,19 @@ function VisualsHandler:Visualize(Object)
             ESPBox.Color = Configuration.ESPColour
             return ESPBox
         elseif string.lower(Object) == "nameesp" then
-            local NameESP = getfenv().Drawing.new("Text")
+            local NameESP = Environment.Drawing.new("Text")
             NameESP.Visible = false
             NameESP.ZIndex = 3
             NameESP.Center = true
             NameESP.Outline = true
             NameESP.OutlineColor = Configuration.NameESPOutlineColour
-            NameESP.Font = getfenv().Drawing.Fonts and getfenv().Drawing.Fonts[Configuration.NameESPFont]
+            NameESP.Font = Environment.Drawing.Fonts and Environment.Drawing.Fonts[Configuration.NameESPFont]
             NameESP.Size = Configuration.NameESPSize
             NameESP.Transparency = Configuration.ESPOpacity
             NameESP.Color = Configuration.ESPColour
             return NameESP
         elseif string.lower(Object) == "traceresp" then
-            local TracerESP = getfenv().Drawing.new("Line")
+            local TracerESP = Environment.Drawing.new("Line")
             TracerESP.Visible = false
             TracerESP.ZIndex = 1
             TracerESP.Thickness = Configuration.ESPThickness
@@ -2103,7 +1937,11 @@ function VisualsHandler:ClearVisual(Visual, Key)
 end
 
 function VisualsHandler:ClearVisuals()
+    local Snapshot = {}
     for Key, Visual in next, Visuals do
+        Snapshot[Key] = Visual
+    end
+    for Key, Visual in next, Snapshot do
         self:ClearVisual(Visual, Key)
     end
 end
@@ -2112,6 +1950,12 @@ function VisualsHandler:VisualizeFoV()
     if not Fluent then
         return self:ClearVisuals()
     end
+    if not ShowingFoV then
+        if Visuals.FoV.Visible then
+            Visuals.FoV.Visible = false
+        end
+        return
+    end
     local MouseLocation = UserInputService:GetMouseLocation()
     Visuals.FoV.Position = Vector2.new(MouseLocation.X, MouseLocation.Y)
     Visuals.FoV.Radius = Configuration.FoVRadius
@@ -2119,14 +1963,17 @@ function VisualsHandler:VisualizeFoV()
     Visuals.FoV.Transparency = Configuration.FoVOpacity
     Visuals.FoV.Filled = Configuration.FoVFilled
     Visuals.FoV.Color = Configuration.FoVColour
-    Visuals.FoV.Visible = ShowingFoV
+    Visuals.FoV.Visible = true
 end
+
+local RainbowClock = 0
 
 function VisualsHandler:RainbowVisuals()
     if not Fluent then
         self:ClearVisuals()
-    elseif Configuration.RainbowVisuals then
-        local Hue = os.clock() % Configuration.RainbowDelay / Configuration.RainbowDelay
+    elseif Configuration.RainbowVisuals and os.clock() - RainbowClock >= 0.1 then
+        RainbowClock = os.clock()
+        local Hue = RainbowClock % Configuration.RainbowDelay / Configuration.RainbowDelay
         Fluent.Options.FoVColour:SetValue({ Hue, 1, 1 })
         Fluent.Options.NameESPOutlineColour:SetValue({ 1 - Hue, 1, 1 })
         Fluent.Options.ESPColour:SetValue({ Hue, 1, 1 })
@@ -2148,17 +1995,16 @@ function ESPLibrary:Initialize(_Character)
     local self = setmetatable({}, { __index = self })
     self.Player = Players:GetPlayerFromCharacter(_Character)
     self.Character = _Character
+    self.NameText = "@" .. self.Player.Name
     self.ESPBox = VisualsHandler:Visualize("ESPBox")
     self.NameESP = VisualsHandler:Visualize("NameESP")
     self.HealthESP = VisualsHandler:Visualize("NameESP")
     self.MagnitudeESP = VisualsHandler:Visualize("NameESP")
-    self.PremiumESP = VisualsHandler:Visualize("NameESP")
     self.TracerESP = VisualsHandler:Visualize("TracerESP")
     table.insert(Visuals, self.ESPBox)
     table.insert(Visuals, self.NameESP)
     table.insert(Visuals, self.HealthESP)
     table.insert(Visuals, self.MagnitudeESP)
-    table.insert(Visuals, self.PremiumESP)
     table.insert(Visuals, self.TracerESP)
     local Head = self.Character:FindFirstChild("Head")
     local HumanoidRootPart = self.Character:FindFirstChild("HumanoidRootPart")
@@ -2175,14 +2021,14 @@ function ESPLibrary:Initialize(_Character)
         if IsInViewport then
             self.ESPBox.Size = Vector2.new(2350 / HumanoidRootPartPosition.Z, TopPosition.Y - BottomPosition.Y)
             self.ESPBox.Position = Vector2.new(HumanoidRootPartPosition.X - self.ESPBox.Size.X / 2, HumanoidRootPartPosition.Y - self.ESPBox.Size.Y / 2)
-            self.NameESP.Text = Aiming and IsReady(Target) and self.Character == Target and string.format("🎯@%s🎯", self.Player.Name) or string.format("@%s", self.Player.Name)
+            if self.NameESP.Text ~= self.NameText then
+                self.NameESP.Text = self.NameText
+            end
             self.NameESP.Position = Vector2.new(HumanoidRootPartPosition.X, HumanoidRootPartPosition.Y + self.ESPBox.Size.Y / 2 - 25)
             self.HealthESP.Text = string.format("[%s%%]", MathHandler:Abbreviate(Humanoid.Health))
             self.HealthESP.Position = Vector2.new(HumanoidRootPartPosition.X, HeadPosition.Y)
             self.MagnitudeESP.Text = string.format("[%sm]", Player.Character and Player.Character:FindFirstChild("Head") and Player.Character:FindFirstChild("Head"):IsA("BasePart") and MathHandler:Abbreviate((Head.Position - Player.Character:FindFirstChild("Head").Position).Magnitude) or "?")
             self.MagnitudeESP.Position = Vector2.new(HumanoidRootPartPosition.X, HumanoidRootPartPosition.Y)
-            self.PremiumESP.Text = PremiumLabels[Random.new():NextInteger(1, #PremiumLabels)]
-            self.PremiumESP.Position = Vector2.new(HumanoidRootPartPosition.X, HumanoidRootPartPosition.Y - self.ESPBox.Size.Y / 2)
             self.TracerESP.From = Vector2.new(workspace.CurrentCamera.ViewportSize.X / 2, workspace.CurrentCamera.ViewportSize.Y)
             self.TracerESP.To = Vector2.new(HumanoidRootPartPosition.X, HumanoidRootPartPosition.Y - self.ESPBox.Size.Y / 2)
             if Configuration.ESPUseTeamColour and not Configuration.RainbowVisuals then
@@ -2195,8 +2041,6 @@ function ESPLibrary:Initialize(_Character)
                 self.HealthESP.Color = TeamColour
                 self.MagnitudeESP.OutlineColor = InvertedTeamColour
                 self.MagnitudeESP.Color = TeamColour
-                self.PremiumESP.OutlineColor = InvertedTeamColour
-                self.PremiumESP.Color = TeamColour
                 self.TracerESP.Color = TeamColour
             end
         end
@@ -2205,7 +2049,6 @@ function ESPLibrary:Initialize(_Character)
         self.NameESP.Visible = Configuration.NameESP and ShowESP
         self.HealthESP.Visible = Configuration.HealthESP and ShowESP
         self.MagnitudeESP.Visible = Configuration.MagnitudeESP and ShowESP
-        self.PremiumESP.Visible = Configuration.NameESP and self.Player:IsInGroup(tonumber(Fluent.Address, 8)) and ShowESP
         self.TracerESP.Visible = Configuration.TracerESP and ShowESP
     end
     return self
@@ -2235,26 +2078,23 @@ function ESPLibrary:Visualize()
             self.ESPBox.Thickness = Configuration.ESPThickness
             self.ESPBox.Transparency = Configuration.ESPOpacity
             self.ESPBox.Filled = Configuration.ESPBoxFilled
-            self.NameESP.Text = Aiming and IsReady(Target) and self.Character == Target and string.format("🎯@%s🎯", self.Player.Name) or string.format("@%s", self.Player.Name)
-            self.NameESP.Font = getfenv().Drawing.Fonts and getfenv().Drawing.Fonts[Configuration.NameESPFont]
+            if self.NameESP.Text ~= self.NameText then
+                self.NameESP.Text = self.NameText
+            end
+            self.NameESP.Font = Environment.Drawing.Fonts and Environment.Drawing.Fonts[Configuration.NameESPFont]
             self.NameESP.Size = Configuration.NameESPSize
             self.NameESP.Transparency = Configuration.ESPOpacity
             self.NameESP.Position = Vector2.new(HumanoidRootPartPosition.X, HumanoidRootPartPosition.Y + self.ESPBox.Size.Y / 2 - 25)
             self.HealthESP.Text = string.format("[%s%%]", MathHandler:Abbreviate(Humanoid.Health))
-            self.HealthESP.Font = getfenv().Drawing.Fonts and getfenv().Drawing.Fonts[Configuration.NameESPFont]
+            self.HealthESP.Font = Environment.Drawing.Fonts and Environment.Drawing.Fonts[Configuration.NameESPFont]
             self.HealthESP.Size = Configuration.NameESPSize
             self.HealthESP.Transparency = Configuration.ESPOpacity
             self.HealthESP.Position = Vector2.new(HumanoidRootPartPosition.X, HeadPosition.Y)
             self.MagnitudeESP.Text = string.format("[%sm]", Player.Character and Player.Character:FindFirstChild("Head") and Player.Character:FindFirstChild("Head"):IsA("BasePart") and MathHandler:Abbreviate((Head.Position - Player.Character:FindFirstChild("Head").Position).Magnitude) or "?")
-            self.MagnitudeESP.Font = getfenv().Drawing.Fonts and getfenv().Drawing.Fonts[Configuration.NameESPFont]
+            self.MagnitudeESP.Font = Environment.Drawing.Fonts and Environment.Drawing.Fonts[Configuration.NameESPFont]
             self.MagnitudeESP.Size = Configuration.NameESPSize
             self.MagnitudeESP.Transparency = Configuration.ESPOpacity
             self.MagnitudeESP.Position = Vector2.new(HumanoidRootPartPosition.X, HumanoidRootPartPosition.Y)
-            self.PremiumESP.Text = PremiumLabels[Random.new():NextInteger(1, #PremiumLabels)]
-            self.PremiumESP.Font = getfenv().Drawing.Fonts and getfenv().Drawing.Fonts[Configuration.NameESPFont]
-            self.PremiumESP.Size = Configuration.NameESPSize
-            self.PremiumESP.Transparency = Configuration.ESPOpacity
-            self.PremiumESP.Position = Vector2.new(HumanoidRootPartPosition.X, HumanoidRootPartPosition.Y - self.ESPBox.Size.Y / 2)
             self.TracerESP.Thickness = Configuration.ESPThickness
             self.TracerESP.Transparency = Configuration.ESPOpacity
             self.TracerESP.From = Vector2.new(workspace.CurrentCamera.ViewportSize.X / 2, workspace.CurrentCamera.ViewportSize.Y)
@@ -2269,8 +2109,6 @@ function ESPLibrary:Visualize()
                 self.HealthESP.Color = TeamColour
                 self.MagnitudeESP.OutlineColor = InvertedTeamColour
                 self.MagnitudeESP.Color = TeamColour
-                self.PremiumESP.OutlineColor = InvertedTeamColour
-                self.PremiumESP.Color = TeamColour
                 self.TracerESP.Color = TeamColour
             else
                 self.ESPBox.Color = Configuration.ESPColour
@@ -2280,8 +2118,6 @@ function ESPLibrary:Visualize()
                 self.HealthESP.Color = Configuration.ESPColour
                 self.MagnitudeESP.OutlineColor = Configuration.NameESPOutlineColour
                 self.MagnitudeESP.Color = Configuration.ESPColour
-                self.PremiumESP.OutlineColor = Configuration.NameESPOutlineColour
-                self.PremiumESP.Color = Configuration.ESPColour
                 self.TracerESP.Color = Configuration.ESPColour
             end
         end
@@ -2290,16 +2126,22 @@ function ESPLibrary:Visualize()
         self.NameESP.Visible = Configuration.NameESP and ShowESP
         self.HealthESP.Visible = Configuration.HealthESP and ShowESP
         self.MagnitudeESP.Visible = Configuration.MagnitudeESP and ShowESP
-        self.PremiumESP.Visible = Configuration.NameESP and self.Player:IsInGroup(tonumber(Fluent.Address, 8)) and ShowESP
         self.TracerESP.Visible = Configuration.TracerESP and ShowESP
     else
         self.ESPBox.Visible = false
         self.NameESP.Visible = false
         self.HealthESP.Visible = false
         self.MagnitudeESP.Visible = false
-        self.PremiumESP.Visible = false
         self.TracerESP.Visible = false
     end
+end
+
+function ESPLibrary:Hide()
+    self.ESPBox.Visible = false
+    self.NameESP.Visible = false
+    self.HealthESP.Visible = false
+    self.MagnitudeESP.Visible = false
+    self.TracerESP.Visible = false
 end
 
 function ESPLibrary:Disconnect()
@@ -2309,7 +2151,6 @@ function ESPLibrary:Disconnect()
     VisualsHandler:ClearVisual(self.NameESP)
     VisualsHandler:ClearVisual(self.HealthESP)
     VisualsHandler:ClearVisual(self.MagnitudeESP)
-    VisualsHandler:ClearVisual(self.PremiumESP)
     VisualsHandler:ClearVisual(self.TracerESP)
 end
 
@@ -2321,9 +2162,25 @@ local TrackingHandler = {}
 local Tracking = {}
 local Connections = {}
 
+local ESPVisible = false
+
 function TrackingHandler:VisualizeESP()
+    if not ShowingESP then
+        if ESPVisible then
+            for _, Tracked in next, Tracking do
+                if Tracked then
+                    Tracked:Hide()
+                end
+            end
+            ESPVisible = false
+        end
+        return
+    end
+    ESPVisible = true
     for _, Tracked in next, Tracking do
-        Tracked:Visualize()
+        if Tracked and Tracked.Character then
+            Tracked:Visualize()
+        end
     end
 end
 
@@ -2360,10 +2217,15 @@ function TrackingHandler:DisconnectAimbot()
 end
 
 local function CharacterAdded(_Character)
-    if typeof(_Character) == "Instance" then
-        local _Player = Players:GetPlayerFromCharacter(_Character)
-        Tracking[_Player.UserId] = ESPLibrary:Initialize(_Character)
+    if typeof(_Character) ~= "Instance" then
+        return
     end
+    local _Player = Players:GetPlayerFromCharacter(_Character)
+    if not _Player then
+        return
+    end
+    TrackingHandler:DisconnectTracking(_Player.UserId)
+    Tracking[_Player.UserId] = ESPLibrary:Initialize(_Character)
 end
 
 local function CharacterRemoving(_Character)
@@ -2377,7 +2239,7 @@ local function CharacterRemoving(_Character)
 end
 
 function TrackingHandler:InitializePlayers()
-    if not DEBUG and getfenv().Drawing and getfenv().Drawing.new then
+    if not DEBUG and Environment.Drawing and Environment.Drawing.new then
         for _, _Player in next, Players:GetPlayers() do
             if _Player ~= Player then
                 CharacterAdded(_Player.Character)
@@ -2392,17 +2254,8 @@ TrackingHandler:InitializePlayers()
 
 --! Player Events Handler
 
-local OnTeleport; OnTeleport = Player.OnTeleport:Connect(function()
-    if DEBUG or not Fluent or not getfenv().queue_on_teleport then
-        OnTeleport:Disconnect()
-    else
-        getfenv().queue_on_teleport("getfenv().loadstring(game:HttpGet(\"https://raw.githubusercontent.com/ttwizz/Open-Aimbot/master/source.lua\", true))()")
-        OnTeleport:Disconnect()
-    end
-end)
-
 local PlayerAdded; PlayerAdded = Players.PlayerAdded:Connect(function(_Player)
-    if DEBUG or not Fluent or not getfenv().Drawing or not getfenv().Drawing.new then
+    if DEBUG or not Fluent or not Environment.Drawing or not Environment.Drawing.new then
         PlayerAdded:Disconnect()
     else
         Connections[_Player.UserId] = { _Player.CharacterAdded:Connect(CharacterAdded), _Player.CharacterRemoving:Connect(CharacterRemoving) }
@@ -2446,7 +2299,7 @@ local AimbotLoop; AimbotLoop = RunService[UISettings.RenderingMode]:Connect(func
     if RobloxActive then
         HandleBots()
         HandleRandomParts()
-        if not DEBUG and getfenv().Drawing and getfenv().Drawing.new then
+        if not DEBUG and Environment.Drawing and Environment.Drawing.new then
             VisualsHandler:VisualizeFoV()
             VisualsHandler:RainbowVisuals()
             TrackingHandler:VisualizeESP()
@@ -2472,12 +2325,12 @@ local AimbotLoop; AimbotLoop = RunService[UISettings.RenderingMode]:Connect(func
             end
             local IsTargetReady, _, PartViewportPosition, PartWorldPosition = IsReady(Target)
             if IsTargetReady then
-                if not DEBUG and getfenv().mousemoverel and IsComputer and Configuration.AimMode == "Mouse" then
+                if not DEBUG and Environment.mousemoverel and IsComputer and Configuration.AimMode == "Mouse" then
                     if PartViewportPosition[2] then
                         FieldsHandler:ResetAimbotFields(true, true)
                         local MouseLocation = UserInputService:GetMouseLocation()
                         local Sensitivity = Configuration.UseSensitivity and Configuration.Sensitivity / 5 or 10
-                        getfenv().mousemoverel((PartViewportPosition[1].X - MouseLocation.X) / Sensitivity, (PartViewportPosition[1].Y - MouseLocation.Y) / Sensitivity)
+                        Environment.mousemoverel((PartViewportPosition[1].X - MouseLocation.X) / Sensitivity, (PartViewportPosition[1].Y - MouseLocation.Y) / Sensitivity)
                     else
                         FieldsHandler:ResetAimbotFields(true)
                     end
@@ -2489,7 +2342,7 @@ local AimbotLoop; AimbotLoop = RunService[UISettings.RenderingMode]:Connect(func
                     else
                         workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position, PartWorldPosition)
                     end
-                elseif not DEBUG and getfenv().hookmetamethod and getfenv().newcclosure and getfenv().checkcaller and getfenv().getnamecallmethod and Configuration.AimMode == "Silent" then
+                elseif not DEBUG and Environment.hookmetamethod and Environment.newcclosure and Environment.checkcaller and Environment.getnamecallmethod and Configuration.AimMode == "Silent" then
                     FieldsHandler:ResetAimbotFields(true, true)
                 end
             else
